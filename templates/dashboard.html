@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site['domain'] }} — CleanMetrics Dashboard{% if is_demo %} (Live Demo){% endif %}</title>
+  <meta name="description" content="Real-time, cookie-free analytics dashboard for {{ site['domain'] }} — pageviews, top pages, referrers and device share.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='white'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='white'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dash-body">
+  <header class="nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> CleanMetrics</a>
+    <div class="dash-site">
+      <span class="dash-domain">{{ site['domain'] }}</span>
+      {% if is_demo %}<span class="badge-demo">LIVE DEMO</span>{% endif %}
+      <span class="dash-sid">site_id: <code>{{ site['id'] }}</code></span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-primary btn-sm" type="button" id="test-btn">＋ Send Test Pageview</button>
+      {% if not is_demo %}<a class="btn btn-sm" href="/">← Home</a>{% endif %}
+    </div>
+  </header>
+
+  <main class="dash">
+    {% if is_demo %}
+    <div class="demo-banner">
+      <b>👋 This is the public live demo.</b> Sample data from the last 14 days is loaded so you can explore. Press <b>“Send Test Pageview”</b> and watch the numbers update instantly.
+      <a class="demo-banner-link" href="/#get-started">Get my free snippet →</a>
+    </div>
+    {% else %}
+    <div class="demo-banner demo-banner-own">
+      <b>Step 1:</b> Copy the 1-line snippet below and paste it before <code>&lt;/head&gt;</code> on {{ site['domain'] }}.
+      <b>Step 2:</b> Open your site, then press “Send Test Pageview” here to confirm it works.
+    </div>
+    {% endif %}
+
+    <div class="dash-status">
+      <span class="live-dot"></span> <span id="status-text">Live · auto-refreshes every 5s</span>
+      <span class="dash-updated" id="updated-at"></span>
+    </div>
+
+    <section class="stat-grid" aria-label="Key metrics">
+      <div class="card stat">
+        <span class="stat-label">Total pageviews</span>
+        <b class="stat-num" id="stat-total">—</b>
+        <span class="stat-sub">all time</span>
+      </div>
+      <div class="card stat stat-accent">
+        <span class="stat-label">Today</span>
+        <b class="stat-num" id="stat-today">—</b>
+        <span class="stat-sub">since midnight (KST)</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Last 7 days</span>
+        <b class="stat-num" id="stat-week">—</b>
+        <span class="stat-sub">rolling 7 days</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-label">Avg / day</span>
+        <b class="stat-num" id="stat-avg">—</b>
+        <span class="stat-sub">last 14 days</span>
+      </div>
+    </section>
+
+    <section class="card chart-card" aria-label="Daily pageviews chart">
+      <div class="card-head">
+        <h2>Pageviews — last 14 days</h2>
+        <span class="card-hint">Anonymous pageviews per day</span>
+      </div>
+      <div id="chart" class="chart"></div>
+    </section>
+
+    <section class="dash-cols">
+      <div class="card list-card">
+        <div class="card-head"><h2>Top pages</h2><span class="card-hint">all time</span></div>
+        <ol class="rank-list" id="top-pages"><li class="empty">No data yet — send a test pageview.</li></ol>
+      </div>
+      <div class="card list-card">
+        <div class="card-head"><h2>Referrers</h2><span class="card-hint">where visitors came from</span></div>
+        <ol class="rank-list" id="referrers"><li class="empty">No data yet — send a test pageview.</li></ol>
+      </div>
+      <div class="card list-card">
+        <div class="card-head"><h2>Devices</h2><span class="card-hint">screen-width based</span></div>
+        <div class="device-bar" id="device-bar" aria-hidden="true"></div>
+        <ul class="device-legend" id="device-legend"></ul>
+      </div>
+    </section>
+
+    <section class="card snippet-card">
+      <div class="card-head">
+        <h2>Your 1-line tracking snippet</h2>
+        <span class="card-hint">cookie-free · no personal data</span>
+      </div>
+      <div class="snippet-row">
+        <code class="snippet" id="dash-snippet">{{ snippet }}</code>
+        <button class="btn btn-sm" type="button" id="dash-copy">Copy</button>
+      </div>
+      <p class="snippet-note">Paste this before <code>&lt;/head&gt;</code> on <b>{{ site['domain'] }}</b>. The script sends only the page path, referring host and screen width — no cookies, no IP storage, no consent banner needed.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> CleanMetrics</div>
+    <div>© 2026 CleanMetrics — Privacy-first, cookie-free web analytics. A YOUNG AI product.</div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refund">Refund</a>
+      <a href="/demo">Live demo</a>
+    </nav>
+  </footer>
+
+  <script>
+  (function () {
+    var SITE_ID = {{ site['id']|tojson }};
+    var chartEl = document.getElementById('chart');
+    var statusText = document.getElementById('status-text');
+    var updatedAt = document.getElementById('updated-at');
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c];
+      });
+    }
+    function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    }
+
+    function renderChart(days) {
+      var W = 760, H = 250, top = 26, bottom = 30, left = 8, right = 8;
+      var innerW = W - left - right, innerH = H - top - bottom;
+      var max = 1;
+      days.forEach(function (d) { if (d.count > max) max = d.count; });
+      max = max * 1.12;
+      var slot = innerW / days.length;
+      var barW = Math.min(34, slot * 0.62);
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily pageviews for the last 14 days" preserveAspectRatio="xMidYMid meet">';
+      // horizontal grid lines
+      for (var g = 1; g <= 3; g++) {
+        var gy = top + innerH - (innerH * g / 3);
+        s += '<line x1="' + left + '" y1="' + gy.toFixed(1) + '" x2="' + (W - right) + '" y2="' + gy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 4"/>';
+      }
+      s += '<line x1="' + left + '" y1="' + (top + innerH) + '" x2="' + (W - right) + '" y2="' + (top + innerH) + '" stroke="#cbd5e1" stroke-width="1"/>';
+      days.forEach(function (d, i) {
+        var h = d.count > 0 ? Math.max(3, (d.count / max) * innerH) : 0;
+        var x = left + slot * i + (slot - barW) / 2;
+        var y = top + innerH - h;
+        var last = i === days.length - 1;
+        s += '<g class="bar-g">';
+        s += '<title>' + esc(d.date) + ': ' + fmt(d.count) + ' pageviews</title>';
+        s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4" fill="' + (last ? '#2563eb' : '#93c5fd') + '"/>';
+        if (d.count > 0) {
+          s += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="' + (last ? '#1d4ed8' : '#475569') + '">' + fmt(d.count) + '</text>';
+        }
+        s += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (top + innerH + 19) + '" text-anchor="middle" font-size="11" fill="#64748b">' + esc(d.label) + '</text>';
+        s += '</g>';
+      });
+      s += '</svg>';
+      chartEl.innerHTML = s;
+    }
+
+    function renderRankList(el, rows, key, emptyText) {
+      if (!rows || !rows.length) {
+        el.innerHTML = '<li class="empty">' + esc(emptyText) + '</li>';
+        return;
+      }
+      var maxCount = 1;
+      rows.forEach(function (r) { if (r.count > maxCount) maxCount = r.count; });
+      el.innerHTML = rows.map(function (r, i) {
+        var w = Math.max(2, Math.round(r.count / maxCount * 100));
+        var label = r[key] === null || r[key] === '' ? '/' : r[key];
+        return '<li class="rank-item">' +
+          '<span class="rank-no">' + (i + 1) + '</span>' +
+          '<div class="rank-main">' +
+            '<div class="rank-top"><span class="rank-name">' + esc(label) + '</span>' +
+            '<span class="rank-count">' + fmt(r.count) + ' <small>' + r.share + '%</small></span></div>' +
+            '<div class="rank-bar"><i style="width:' + w + '%"></i></div>' +
+          '</div></li>';
+      }).join('');
+    }
+
+    function renderDevices(devices, total) {
+      var bar = document.getElementById('device-bar');
+      var legend = document.getElementById('device-legend');
+      if (!total) {
+        bar.innerHTML = '';
+        legend.innerHTML = '<li class="empty">No data yet.</li>';
+        return;
+      }
+      var colors = {Desktop: '#2563eb', Mobile: '#22c55e'};
+      bar.innerHTML = devices.map(function (d) {
+        return '<i style="width:' + d.share + '%;background:' + (colors[d.name] || '#94a3b8') + '" title="' + esc(d.name) + ' ' + d.share + '%"></i>';
+      }).join('');
+      legend.innerHTML = devices.map(function (d) {
+        return '<li><span class="dev-dot" style="background:' + (colors[d.name] || '#94a3b8') + '"></span>' +
+          '<span class="dev-name">' + esc(d.name) + '</span>' +
+          '<span class="dev-count">' + fmt(d.count) + ' · <b>' + d.share + '%</b></span></li>';
+      }).join('');
+    }
+
+    var loading = false;
+    function refresh() {
+      if (loading) return;
+      loading = true;
+      fetch('/api/stats/' + encodeURIComponent(SITE_ID), {cache: 'no-store'})
+        .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+        .then(function (d) {
+          if (!d.ok) throw new Error('bad payload');
+          document.getElementById('stat-total').textContent = fmt(d.total);
+          document.getElementById('stat-today').textContent = fmt(d.today);
+          document.getElementById('stat-week').textContent = fmt(d.last7);
+          document.getElementById('stat-avg').textContent = fmt(d.avg14);
+          renderChart(d.days || []);
+          renderRankList(document.getElementById('top-pages'), d.top_pages, 'path', 'No data yet — send a test pageview.');
+          renderRankList(document.getElementById('referrers'), d.referrers, 'name', 'No data yet — send a test pageview.');
+          renderDevices(d.devices || [], d.total);
+          var now = new Date();
+          updatedAt.textContent = 'Updated ' + now.toLocaleTimeString('en-GB', {hour12: false});
+          statusText.textContent = 'Live · auto-refreshes every 5s';
+        })
+        .catch(function () {
+          statusText.textContent = 'Connection lost — retrying every 5s…';
+        })
+        .finally(function () { loading = false; });
+    }
+
+    var TEST_PATHS = ['/', '/pricing', '/blog/cookie-free-analytics', '/features', '/docs/install', '/about'];
+    var TEST_REFS = ['', 'https://www.google.com/', 'https://news.ycombinator.com/', 'https://twitter.com/', 'https://www.linkedin.com/', 'https://www.reddit.com/'];
+    var TEST_WIDTHS = [390, 414, 375, 1440, 1280, 1920];
+    var testBtn = document.getElementById('test-btn');
+    testBtn.addEventListener('click', function () {
+      testBtn.disabled = true;
+      var payload = {
+        site: SITE_ID,
+        path: TEST_PATHS[Math.floor(Math.random() * TEST_PATHS.length)],
+        ref: TEST_REFS[Math.floor(Math.random() * TEST_REFS.length)],
+        w: TEST_WIDTHS[Math.floor(Math.random() * TEST_WIDTHS.length)]
+      };
+      fetch('/api/collect', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) throw new Error('fail');
+          showToast('✓ Test pageview recorded: ' + payload.path);
+          refresh();
+        })
+        .catch(function () { showToast('Could not record the test pageview — try again.'); })
+        .finally(function () { testBtn.disabled = false; });
+    });
+
+    document.getElementById('dash-copy').addEventListener('click', function () {
+      var b = this;
+      var text = document.getElementById('dash-snippet').textContent;
+      function done() { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta); done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+
+    refresh();
+    setInterval(refresh, 5000);
+  })();
+  </script>
+</body>
+</html>

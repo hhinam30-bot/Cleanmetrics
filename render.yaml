@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cleanmetrics
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      # Optional: point to a Render persistent disk so analytics survive deploys/restarts.
+      # - key: CLEANMETRICS_DB
+      #   value: /var/data/cleanmetrics.db

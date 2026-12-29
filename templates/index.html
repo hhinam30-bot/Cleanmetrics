@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CleanMetrics — Privacy-first, cookie-free web analytics in 1 line of script</title>
+  <meta name="description" content="Privacy-first, cookie-free web analytics in 1 line of script — GDPR compliant without annoying cookie banners. A tiny script, a real-time dashboard and no cookies. Free to start.">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanMetrics">
+  <meta property="og:title" content="CleanMetrics — Cookie-free web analytics in 1 line of script">
+  <meta property="og:description" content="Privacy-first web analytics that needs no cookie banner. 1-line script, real-time dashboard, free to start.">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CleanMetrics — Cookie-free web analytics">
+  <meta name="twitter:description" content="Privacy-first, cookie-free web analytics in 1 line of script — GDPR compliant without annoying cookie banners.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='white'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='white'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> CleanMetrics</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/demo">Live demo</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#get-started">Start free</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">● Cookie-free analytics · GDPR-friendly by design</span>
+        <h1>Privacy-first, cookie-free web analytics in <span>1 line of script</span></h1>
+        <p class="lead">GDPR compliant without annoying cookie banners. Add one tiny script to your site and see pageviews, top pages, referrers and device share — anonymously, in real time. No cookies, no personal data, no consent popup.</p>
+
+        <form class="signup" id="get-started" autocomplete="off">
+          <label class="sr-only" for="domain-input">Your website domain</label>
+          <input id="domain-input" name="domain" type="text" inputmode="url" placeholder="yourwebsite.com" aria-label="Your website domain" required>
+          <button class="btn btn-primary btn-lg" type="submit" id="create-btn">Get free snippet →</button>
+        </form>
+        <p class="hero-note" id="form-note">1 click · free forever plan · no credit card · no account needed</p>
+
+        <div class="result" id="result" hidden>
+          <div class="result-head">
+            <span class="result-badge">✓ Site registered</span>
+            <span class="result-id">site_id: <code id="result-site-id"></code> · <span id="result-domain"></span></span>
+          </div>
+          <p class="result-label">Paste this 1-line snippet before <code>&lt;/head&gt;</code> on your site:</p>
+          <div class="snippet-row">
+            <code id="result-snippet" class="snippet"></code>
+            <button class="btn btn-sm" type="button" id="copy-snippet">Copy</button>
+          </div>
+          <div class="result-actions">
+            <a class="btn btn-primary" id="result-dashboard" href="/demo">Open dashboard →</a>
+            <button class="btn" type="button" id="result-another">Register another site</button>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-lg" href="/demo">▶ See the live demo dashboard</a>
+        </div>
+      </div>
+
+      <div class="hero-mock" aria-hidden="true">
+        <div class="mock-top">
+          <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+          <span class="mock-url">demo.cleanmetrics.app</span>
+        </div>
+        <div class="mock-stats">
+          <div><b>8,940</b><small>Total pageviews</small></div>
+          <div><b>136</b><small>Today</small></div>
+          <div><b>42%</b><small>Mobile</small></div>
+        </div>
+        <div class="mock-chart">
+          <i style="height:26%"></i><i style="height:34%"></i><i style="height:31%"></i><i style="height:40%"></i>
+          <i style="height:44%"></i><i style="height:42%"></i><i style="height:52%"></i><i style="height:56%"></i>
+          <i style="height:54%"></i><i style="height:62%"></i><i style="height:70%"></i><i style="height:80%"></i>
+          <i style="height:86%"></i><i class="hot" style="height:100%"></i>
+        </div>
+        <div class="mock-foot"><span class="mock-pill">● Live</span> No cookies set · 0 consent popups</div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything you need to understand your traffic. Nothing that tracks people.</h2>
+        <p>Built for indie makers, SaaS founders, agencies and privacy-conscious publishers.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card feat">
+          <div class="feat-icon">🍪</div>
+          <h3>No cookies, ever</h3>
+          <p>No cookies, localStorage, fingerprints or personal identifiers. CleanMetrics counts visits anonymously, so you can skip the cookie banner.</p>
+        </article>
+        <article class="card feat">
+          <div class="feat-icon">🪶</div>
+          <h3>Ultra-lightweight script</h3>
+          <p>One tiny <code>cm.js</code> file under 1 KB. It does not slow down your site or block rendering, so your Core Web Vitals stay green.</p>
+        </article>
+        <article class="card feat">
+          <div class="feat-icon">⚡</div>
+          <h3>One-line install</h3>
+          <p>Enter your domain, copy one <code>&lt;script&gt;</code> tag, paste it before <code>&lt;/head&gt;</code>. You are collecting data in under a minute.</p>
+        </article>
+        <article class="card feat">
+          <div class="feat-icon">📊</div>
+          <h3>Real-time dashboard</h3>
+          <p>Total pageviews, a 14-day trend chart, top pages, referrers and device share — refreshed automatically every few seconds.</p>
+        </article>
+        <article class="card feat">
+          <div class="feat-icon">🛡️</div>
+          <h3>GDPR-friendly by design</h3>
+          <p>We only store the path, referring host, device class and time. No IP addresses, no profiles, no cross-site tracking.</p>
+        </article>
+        <article class="card feat">
+          <div class="feat-icon">🌍</div>
+          <h3>Fast anywhere on Earth</h3>
+          <p>No external CDNs, no third-party trackers and no bloat. Just a clean page, a tiny script and your numbers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Live analytics in three steps</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card step">
+          <span class="step-no">1</span>
+          <h3>Register your domain</h3>
+          <p>Type your website address above. We issue a unique <code>site_id</code> and a one-line snippet instantly — no signup.</p>
+        </div>
+        <div class="card step">
+          <span class="step-no">2</span>
+          <h3>Paste 1 line of script</h3>
+          <p>Add <code>&lt;script defer src="/cm.js" data-site="…"&gt;&lt;/script&gt;</code> to your site. That is the whole install.</p>
+        </div>
+        <div class="card step">
+          <span class="step-no">3</span>
+          <h3>Watch visits live</h3>
+          <p>Open your dashboard to see pageviews update in real time. Press “Send Test Pageview” to see it happen instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-head">
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple pricing. Start free, upgrade when you grow.</h2>
+        <p>Paid plans are opening in Early Access — join the waitlist and we will email you the moment they launch.</p>
+      </div>
+      <div class="grid grid-3 pricing-grid">
+        <article class="card price">
+          <h3>Free</h3>
+          <div class="price-num">$0<span>/mo</span></div>
+          <p class="price-sub">For side projects and new sites</p>
+          <ul>
+            <li>1 website</li>
+            <li>10,000 pageviews / month</li>
+            <li>Real-time dashboard</li>
+            <li>14-day trend chart</li>
+            <li>Cookie-free &amp; GDPR-friendly</li>
+          </ul>
+          <a class="btn btn-lg" href="#get-started">Start free →</a>
+        </article>
+        <article class="card price price-featured">
+          <span class="price-badge">Popular</span>
+          <h3>Starter</h3>
+          <div class="price-num">$9<span>/mo</span></div>
+          <p class="price-sub">For growing products and blogs</p>
+          <ul>
+            <li>5 websites</li>
+            <li>100,000 pageviews / month</li>
+            <li>Real-time dashboard</li>
+            <li>Full 30-day history</li>
+            <li>Email support</li>
+          </ul>
+          <button class="btn btn-primary btn-lg" type="button" data-waitlist-plan="starter">Join Starter waitlist</button>
+        </article>
+        <article class="card price">
+          <h3>Business</h3>
+          <div class="price-num">$29<span>/mo</span></div>
+          <p class="price-sub">For agencies and high-traffic sites</p>
+          <ul>
+            <li>25 websites</li>
+            <li>1,000,000 pageviews / month</li>
+            <li>Everything in Starter</li>
+            <li>Priority support</li>
+            <li>Early access to new reports</li>
+          </ul>
+          <button class="btn btn-lg" type="button" data-waitlist-plan="business">Join Business waitlist</button>
+        </article>
+      </div>
+
+      <div class="card waitlist" id="waitlist">
+        <div class="waitlist-copy">
+          <h3>Early Access waitlist</h3>
+          <p>Paid plans are launching soon. Leave your email and we will let you know first — no payment now.</p>
+          <p class="waitlist-count" id="waitlist-count">{% if waitlist_count %}{{ waitlist_count }} {{ 'person is' if waitlist_count == 1 else 'people are' }} already on the list{% else %}Be the first on the list{% endif %}</p>
+        </div>
+        <form class="waitlist-form" id="waitlist-form" autocomplete="off">
+          <label class="sr-only" for="wl-email">Email address</label>
+          <input id="wl-email" name="email" type="email" placeholder="you@example.com" required>
+          <label class="sr-only" for="wl-plan">Plan</label>
+          <select id="wl-plan" name="plan">
+            <option value="starter">Starter — $9/mo</option>
+            <option value="business">Business — $29/mo</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Join waitlist</button>
+        </form>
+        <p class="waitlist-msg" id="waitlist-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Quick answers</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do I really need no cookie banner with CleanMetrics?</summary>
+          <p>CleanMetrics sets no cookies and stores no personal identifiers — only the page path, referring host, device class and time. That makes it designed to work without cookie consent banners under GDPR-style rules. You should still check the rules that apply to your business.</p>
+        </details>
+        <details>
+          <summary>How big is the tracking script?</summary>
+          <p>Under 1 KB, deferred, with zero dependencies. It sends one anonymous beacon per page view.</p>
+        </details>
+        <details>
+          <summary>What counts as a pageview?</summary>
+          <p>Each time the script runs on one of your pages. It records the path (without query strings), the referring website host, and whether the screen looks like Desktop or Mobile.</p>
+        </details>
+        <details>
+          <summary>Can I try it before installing?</summary>
+          <p>Yes — open the <a href="/demo">live demo dashboard</a> and press “Send Test Pageview” to watch the numbers update instantly.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> CleanMetrics</div>
+    <div>© 2026 CleanMetrics — Privacy-first, cookie-free web analytics. A YOUNG AI product.</div>
+    <nav class="footer-links" aria-label="Legal">
+      {% for slug, short, full in [('terms','Terms','Terms of Service'),('privacy','Privacy','Privacy Policy'),('refund','Refund','Refund Policy')] %}
+      <a href="/{{ slug }}">{{ short }}</a>
+      {% endfor %}
+      <a href="/demo">Live demo</a>
+    </nav>
+  </footer>
+
+  <script>
+  (function () {
+    var form = document.getElementById('get-started');
+    var input = document.getElementById('domain-input');
+    var btn = document.getElementById('create-btn');
+    var result = document.getElementById('result');
+    var note = document.getElementById('form-note');
+    var msg = document.createElement('p');
+    msg.className = 'form-error';
+    msg.id = 'form-msg';
+    msg.setAttribute('role', 'alert');
+    msg.hidden = true;
+    note.parentNode.insertBefore(msg, note);
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.hidden = false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var domain = (input.value || '').trim();
+      if (!domain) { showError('Enter your website domain first.'); return; }
+      msg.hidden = true;
+      btn.disabled = true;
+      btn.textContent = 'Creating…';
+      fetch('/api/sites', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({domain: domain})
+      }).then(function (r) { return r.json().then(function (d) { return {ok: r.ok, data: d}; }); })
+        .then(function (res) {
+          if (!res.ok || !res.data.ok) { showError(res.data.error || 'Could not register that domain.'); return; }
+          var d = res.data;
+          document.getElementById('result-site-id').textContent = d.site_id;
+          document.getElementById('result-domain').textContent = d.domain;
+          document.getElementById('result-snippet').textContent = d.snippet;
+          document.getElementById('result-dashboard').href = d.dashboard_url;
+          result.hidden = false;
+          note.hidden = true;
+          form.hidden = true;
+          try { result.scrollIntoView({behavior: 'smooth', block: 'nearest'}); } catch (_) {}
+        })
+        .catch(function () { showError('Network error — please try again.'); })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Get free snippet →'; });
+    });
+
+    document.getElementById('copy-snippet').addEventListener('click', function () {
+      var text = document.getElementById('result-snippet').textContent;
+      var b = this;
+      function done() { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+
+    document.getElementById('result-another').addEventListener('click', function () {
+      result.hidden = true;
+      form.hidden = false;
+      note.hidden = false;
+      input.value = '';
+      input.focus();
+    });
+
+    var wlForm = document.getElementById('waitlist-form');
+    var wlMsg = document.getElementById('waitlist-msg');
+    var wlEmail = document.getElementById('wl-email');
+    var wlPlan = document.getElementById('wl-plan');
+    var wlBtn = wlForm.querySelector('button');
+    function setPlan(plan) { wlPlan.value = plan; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-waitlist-plan]'), function (b) {
+      b.addEventListener('click', function () {
+        setPlan(b.getAttribute('data-waitlist-plan'));
+        document.getElementById('waitlist').scrollIntoView({behavior: 'smooth', block: 'center'});
+        setTimeout(function () { wlEmail.focus(); }, 350);
+      });
+    });
+    wlForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      wlMsg.className = 'waitlist-msg';
+      wlMsg.textContent = '';
+      wlBtn.disabled = true;
+      fetch('/api/waitlist', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: wlEmail.value.trim(), plan: wlPlan.value})
+      }).then(function (r) { return r.json().then(function (d) { return {ok: r.ok, data: d}; }); })
+        .then(function (res) {
+          if (!res.ok || !res.data.ok) {
+            wlMsg.className = 'waitlist-msg is-error';
+            wlMsg.textContent = res.data.error || 'Could not join the waitlist.';
+            return;
+          }
+          wlMsg.className = 'waitlist-msg is-ok';
+          wlMsg.textContent = res.data.already
+            ? 'You are already on the list — we will email you at launch.'
+            : 'You are on the list! We will email you when ' + (res.data.plan === 'business' ? 'Business' : 'Starter') + ' launches.';
+          wlEmail.value = '';
+          var c = res.data.count;
+          document.getElementById('waitlist-count').textContent = c + (c === 1 ? ' person is' : ' people are') + ' already on the list';
+        })
+        .catch(function () { wlMsg.className = 'waitlist-msg is-error'; wlMsg.textContent = 'Network error — please try again.'; })
+        .finally(function () { wlBtn.disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>

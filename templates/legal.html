@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.meta_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CleanMetrics">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='white'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='white'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> CleanMetrics</a>
+    <nav class="nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/demo">Live demo</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/#get-started">Start free</a>
+  </header>
+
+  <main>
+    <article class="legal">
+      <span class="eyebrow">● Legal</span>
+      <h1>{{ page.h1 }}</h1>
+      <p class="legal-updated">Last updated: {{ updated }} · Effective: {{ updated }} · Operated by YOUNG AI Studio, South Korea</p>
+      <p class="legal-intro">{{ page.intro }}</p>
+      {% for sec in page.sections %}
+      <section class="legal-section">
+        <h2>{{ sec.h }}</h2>
+        {% for para in sec.p %}<p>{{ para|safe }}</p>{% endfor %}
+        {% if sec.ul %}
+        <ul>
+          {% for item in sec.ul %}<li>{{ item|safe }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </section>
+      {% endfor %}
+      <nav class="legal-links" aria-label="Policies and contact">
+        {% for slug, short, full in legal_links %}<a href="/{{ slug }}">{{ full }}</a>{% endfor %}
+        <a href="/">Home</a>
+        <a href="mailto:{{ support_email }}">Email: {{ support_email }}</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div>© 2026 CleanMetrics — Privacy-first, cookie-free web analytics. A YOUNG AI product.</div>
+    <nav class="footer-links" aria-label="Legal">
+      {% for slug, short, full in legal_links %}<a href="/{{ slug }}">{{ short }}</a>{% endfor %}
+    </nav>
+    <div>Cookie-free analytics in 1 line of script.</div>
+  </footer>
+</body>
+</html>
